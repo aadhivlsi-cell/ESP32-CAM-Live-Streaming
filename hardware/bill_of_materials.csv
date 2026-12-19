@@ -1,0 +1,6 @@
+Item,Component,Specification,Quantity,Unit_Cost_INR,Notes
+1,ESP32-CAM Module,AI-Thinker with OV2640 & PSRAM,1,650,Main camera streaming board
+2,ESP32-CAM-MB Adapter,Micro-USB programmer shield (or FTDI USB-to-TTL),1,180,Flashing & serial debug
+3,5V Power Supply,Regulated 5V 2A adapter,1,220,Prevents Wi-Fi/camera brownouts
+4,MicroSD Card (Optional),FAT32 up to 32GB,1,350,Future local frame logging
+5,Mounting Bracket,Tripod or enclosure mount,1,140,Field positioning

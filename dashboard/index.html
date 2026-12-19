@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ESP32-CAM Stream Console</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 24px; }
+    h1 { margin: 0 0 6px 0; font-size: 1.5rem; }
+    .sub { color: #94a3b8; margin-bottom: 16px; font-size: 0.9rem; }
+    .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    input { padding: 8px 10px; border-radius: 6px; border: 1px solid #475569; background: #1e293b; color: #f8fafc; width: 240px; }
+    button { padding: 8px 14px; border-radius: 6px; border: none; font-weight: 700; cursor: pointer; background: #38bdf8; color: #0f172a; }
+    img { max-width: 100%; width: 720px; border-radius: 10px; border: 1px solid #334155; background: #020617; }
+  </style>
+</head>
+<body>
+  <h1>ESP32-CAM Wireless Live Streaming Console</h1>
+  <div class="sub">Enter your ESP32-CAM base URL (e.g. <code>http://192.168.1.85</code>) and connect.</div>
+  <div class="bar">
+    <input id="baseUrl" value="http://192.168.1.85">
+    <button onclick="startStream()">Start Stream</button>
+    <button onclick="stopStream()">Stop</button>
+    <button onclick="setFlash('on')">Flash ON</button>
+    <button onclick="setFlash('off')">Flash OFF</button>
+  </div>
+  <img id="viewer" src="" alt="Stream preview">
+  <script>
+    function cleanUrl() {
+      return document.getElementById('baseUrl').value.trim().replace(/\/$/, '');
+    }
+    function startStream() {
+      document.getElementById('viewer').src = cleanUrl() + '/stream';
+    }
+    function stopStream() {
+      document.getElementById('viewer').src = '';
+    }
+    async function setFlash(state) {
+      try {
+        await fetch(`${cleanUrl()}/flash?state=${state}`);
+      } catch (e) {
+        console.error(e);
+      }
+    }
+  </script>
+</body>
+</html>

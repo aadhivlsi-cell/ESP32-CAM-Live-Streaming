@@ -1,0 +1,16 @@
+ESP32-CAM (AI-Thinker) Wiring Guide
+====================================
+
+Option A: ESP32-CAM-MB Shield (Recommended)
+- Snap ESP32-CAM onto the MB shield (align 5V/GND/U0R/U0T pins).
+- Connect a Micro-USB data cable and upload directly.
+
+Option B: FTDI USB-to-Serial Programmer (3.3V logic, 5V power)
+- FTDI 5V  -> ESP32-CAM 5V
+- FTDI GND -> ESP32-CAM GND
+- FTDI TX  -> ESP32-CAM U0R (GPIO 3)
+- FTDI RX  -> ESP32-CAM U0T (GPIO 1)
+- IO0 (GPIO 0) -> GND (ONLY while uploading; remove before Reset to run)
+
+Power Note:
+- Use a stable 5V supply to avoid brownout resets during MJPEG streaming.
