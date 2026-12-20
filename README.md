@@ -1,6 +1,12 @@
-# ESP32-CAM Wireless Live Streaming System
+# ESP32-CAM · Live video in a browser
 
-A complete project build package for an **ESP32-CAM (AI-Thinker + OV2640)** wireless MJPEG live video streaming server. It supports both **STA mode** (connecting to a 2.4 GHz Wi-Fi router) and **AP fallback mode**, provides a browser-based live stream viewer (`/stream`), still-frame snapshot capture (`/capture`), optional flash LED control (`/flash?state=on|off`), and an external dashboard viewer.
+**AI-Thinker · OV2640 · MJPEG**
+
+Turn an ESP32-CAM into a local video server. Open `/capture` for one JPEG or `/stream` for continuous video.
+
+[Camera firmware](firmware/esp32_cam_stream.ino) · [Web interface](dashboard/index.html) · [Wiring](hardware/wiring_guide.txt)
+
+**Before powering up**, replace the example hotspot password in your local `config.h`. Keep credentials out of commits. The stream has no login. Use an isolated trusted network and keep it off the public internet.
 
 ## Directory Structure
 ```
@@ -29,3 +35,7 @@ esp32_cam_live_streaming/
 3. Update Wi-Fi SSID/password and optional AP fallback credentials in `firmware/config.h`.
 4. Select **AI Thinker ESP32-CAM**, enable **PSRAM** if required by your core version, and upload (with `IO0` grounded during flashing if using an FTDI adapter).
 5. Open Serial Monitor at `115200` baud, disconnect `IO0` from GND, press Reset, and open the printed IP address in your browser.
+
+## Try your own version
+
+Measure latency at two frame sizes and share your camera model and results. Fork the repository to experiment and open an issue with your findings. If this guide helped you build the project, a star helps others find it.
